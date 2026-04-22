@@ -1,0 +1,503 @@
+/* ========================================
+   リセットとベーススタイル
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', 'メイリオ', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9fdf7;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   カラーパレット（緑を基調）
+   ======================================== */
+:root {
+    --primary-green: #2d7a4a;
+    --light-green: #5fb882;
+    --lighter-green: #a8d5ba;
+    --very-light-green: #e8f5ed;
+    --accent-green: #7fbc8f;
+    --text-dark: #2c3e50;
+    --text-light: #666;
+    --bg-light: #f9fdf7;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(45, 122, 74, 0.15);
+}
+
+/* ========================================
+   コンテナとレイアウト
+   ======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   ヘッダーとナビゲーション
+   ======================================== */
+.header {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s ease, border-bottom 0.3s ease;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+    opacity: 0.8;
+    border-bottom: 2px solid var(--white);
+}
+
+/* ========================================
+   セクション共通スタイル
+   ======================================== */
+.section {
+    padding: 4rem 20px;
+    margin-bottom: 2rem;
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--light-green), var(--accent-green));
+    border-radius: 2px;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 2rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   基本情報セクション
+   ======================================== */
+.about-section {
+    background-color: var(--white);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, var(--very-light-green) 0%, rgba(168, 213, 186, 0.3) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 5px solid var(--light-green);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.info-card h3 {
+    color: var(--primary-green);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.info-card p {
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+/* ========================================
+   カリキュラム紹介セクション
+   ======================================== */
+.curriculum-section {
+    background: linear-gradient(180deg, var(--bg-light) 0%, var(--very-light-green) 100%);
+}
+
+.curriculum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.curriculum-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--accent-green);
+    transition: transform 0.3s ease;
+}
+
+.curriculum-card:hover {
+    transform: translateY(-8px);
+}
+
+.curriculum-card h3 {
+    color: var(--light-green);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.curriculum-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.curriculum-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.curriculum-card li {
+    padding: 0.7rem 0;
+    padding-left: 1.5rem;
+    color: var(--text-dark);
+    position: relative;
+}
+
+.curriculum-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--light-green);
+    font-weight: bold;
+}
+
+/* ========================================
+   教員紹介セクション
+   ======================================== */
+.teachers-section {
+    background-color: var(--white);
+}
+
+.teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.teacher-card {
+    background: var(--very-light-green);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.teacher-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 24px rgba(45, 122, 74, 0.2);
+}
+
+.teacher-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, var(--light-green), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.teacher-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teacher-card h3 {
+    color: var(--primary-green);
+    font-size: 1.3rem;
+    margin: 1.5rem 1rem 0.5rem;
+}
+
+.teacher-title {
+    color: var(--light-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.teacher-card p {
+    padding: 0 1.5rem 1.5rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+/* ========================================
+   キャンパス紹介セクション
+   ======================================== */
+.campus-section {
+    background: linear-gradient(180deg, var(--very-light-green) 0%, var(--bg-light) 100%);
+}
+
+.campus-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(45, 122, 74, 0.25);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item p {
+    background: var(--light-green);
+    color: var(--white);
+    padding: 1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ========================================
+   入学案内セクション
+   ======================================== */
+.admission-section {
+    background-color: var(--white);
+}
+
+.admission-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.admission-info {
+    background: linear-gradient(135deg, rgba(168, 213, 186, 0.2) 0%, rgba(127, 188, 143, 0.1) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--light-green);
+}
+
+.admission-info h3 {
+    color: var(--primary-green);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.admission-info p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.admission-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.admission-info li {
+    padding: 0.5rem 0;
+    color: var(--text-dark);
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.admission-info li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--light-green);
+    font-weight: bold;
+}
+
+.cta-button {
+    text-align: center;
+}
+
+/* ========================================
+   ボタンスタイル
+   ======================================== */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--light-green), var(--accent-green));
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(95, 184, 130, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 184, 130, 0.4);
+}
+
+/* ========================================
+   フッター
+   ======================================== */
+.footer {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 3rem 20px;
+    margin-top: 4rem;
+}
+
+.footer .container {
+    text-align: center;
+}
+
+.footer p {
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+    opacity: 0.8;
+}
+
+/* ========================================
+   レスポンシブデザイン
+   ======================================== */
+@media (max-width: 768px) {
+    .section {
+        padding: 3rem 15px;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    .info-grid,
+    .curriculum-grid,
+    .teachers-grid,
+    .admission-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    .section h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
